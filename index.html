@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>L0Km0ss</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+
+body{
+height:100vh;
+overflow:hidden;
+background:black;
+color:white;
+}
+
+
+
+/* VIDEO */
+
+.bg video{
+
+position:fixed;
+
+width:100%;
+height:100%;
+
+object-fit:cover;
+
+filter:blur(8px);
+
+transform:scale(1.1);
+
+opacity:.5;
+
+z-index:-3;
+
+}
+
+
+
+
+/* MOUSE */
+
+.mouse-light{
+
+position:fixed;
+
+width:200px;
+
+height:200px;
+
+background:radial-gradient(
+circle,
+rgba(170,0,255,.6),
+transparent 70%
+);
+
+border-radius:50%;
+
+pointer-events:none;
+
+filter:blur(30px);
+
+transform:translate(-50%,-50%);
+
+z-index:10;
+
+}
+
+
+
+
+
+
+
+/* PARTICLE */
+
+.particles{
+
+position:fixed;
+
+inset:0;
+
+overflow:hidden;
+
+z-index:-1;
+
+}
+
+
+
+.particles span{
+
+position:absolute;
+
+width:5px;
+
+height:5px;
+
+background:#b000ff;
+
+border-radius:50%;
+
+box-shadow:0 0 15px #b000ff;
+
+animation:particle 10s infinite linear;
+
+}
+
+
+.particles span:nth-child(1){left:10%}
+
+.particles span:nth-child(2){left:30%;animation-delay:2s}
+
+.particles span:nth-child(3){left:50%;animation-delay:4s}
+
+.particles span:nth-child(4){left:70%;animation-delay:1s}
+
+.particles span:nth-child(5){left:90%;animation-delay:3s}
+
+
+
+
+@keyframes particle{
+
+from{
+
+transform:translateY(100vh);
+
+opacity:0;
+
+}
+
+to{
+
+transform:translateY(-100vh);
+
+opacity:1;
+
+}
+
+}
+
+
+
+
+
+
+
+/* PROFIL */
+
+
+.profile{
+
+position:absolute;
+
+top:25px;
+
+right:35px;
+
+display:flex;
+
+align-items:center;
+
+gap:15px;
+
+font-size:30px;
+
+font-weight:900;
+
+letter-spacing:3px;
+
+}
+
+
+
+.profile img{
+
+width:60px;
+
+height:60px;
+
+border-radius:50%;
+
+border:2px solid #b000ff;
+
+box-shadow:
+
+0 0 20px #b000ff,
+
+0 0 50px #b000ff;
+
+transition:.4s;
+
+}
+
+
+
+.profile img:hover{
+
+transform:scale(1.15);
+
+}
+
+
+
+
+
+
+/* GLITCH ISIM */
+
+
+.profile span{
+
+position:relative;
+
+color:white;
+
+text-shadow:
+
+0 0 15px #b000ff,
+
+0 0 40px #b000ff;
+
+animation:glow 2s infinite alternate;
+
+}
+
+
+
+
+.profile span::before,
+.profile span::after{
+
+
+content:"L0Km0ss";
+
+position:absolute;
+
+left:0;
+
+top:0;
+
+}
+
+
+
+.profile span::before{
+
+color:#b000ff;
+
+animation:glitch1 .7s infinite;
+
+}
+
+
+
+.profile span::after{
+
+color:white;
+
+animation:glitch2 .7s infinite;
+
+}
+
+
+
+
+@keyframes glitch1{
+
+0%{
+
+transform:translate(0);
+
+}
+
+25%{
+
+transform:translate(-4px,2px);
+
+}
+
+50%{
+
+transform:translate(4px,-2px);
+
+}
+
+100%{
+
+transform:translate(0);
+
+}
+
+}
+
+
+
+
+
+@keyframes glitch2{
+
+
+0%{
+
+transform:translate(0);
+
+}
+
+
+30%{
+
+transform:translate(3px,-3px);
+
+}
+
+
+60%{
+
+transform:translate(-3px,2px);
+
+}
+
+
+100%{
+
+transform:translate(0);
+
+}
+
+
+}
+
+
+
+
+
+@keyframes glow{
+
+
+from{
+
+text-shadow:0 0 10px #b000ff;
+
+}
+
+
+to{
+
+
+text-shadow:
+
+0 0 40px #b000ff,
+
+0 0 80px #b000ff;
+
+}
+
+
+}
+
+
+
+
+
+
+
+/* MUSIC */
+
+
+.music-control{
+
+position:absolute;
+
+top:95px;
+
+right:35px;
+
+}
+
+
+
+.music-control button{
+
+
+padding:12px 25px;
+
+border-radius:25px;
+
+background:rgba(0,0,0,.45);
+
+border:1px solid #b000ff;
+
+color:white;
+
+cursor:pointer;
+
+box-shadow:0 0 20px #b000ff;
+
+}
+
+
+
+
+
+
+/* ORTA */
+
+
+.center{
+
+position:absolute;
+
+top:50%;
+
+left:50%;
+
+transform:translate(-50%,-50%);
+
+text-align:center;
+
+}
+
+
+
+button{
+
+padding:15px 55px;
+
+border-radius:30px;
+
+background:transparent;
+
+border:2px solid #b000ff;
+
+color:white;
+
+cursor:pointer;
+
+}
+
+
+
+button:hover{
+
+transform:scale(1.15);
+
+box-shadow:0 0 40px #b000ff;
+
+}
+
+
+
+.content{
+
+display:none;
+
+}
+
+
+
+
+.app img{
+
+width:90px;
+
+height:90px;
+
+border-radius:20px;
+
+margin-top:30px;
+
+box-shadow:0 0 30px #b000ff;
+
+}
+
+
+
+
+.links{
+
+margin-top:20px;
+
+display:flex;
+
+flex-direction:column;
+
+gap:12px;
+
+}
+
+
+
+.links a{
+
+color:white;
+
+text-decoration:none;
+
+display:flex;
+
+align-items:center;
+
+gap:10px;
+
+transition:.3s;
+
+}
+
+
+
+.links a:hover{
+
+transform:scale(1.15);
+
+text-shadow:0 0 20px #b000ff;
+
+}
+
+
+
+.links img{
+
+width:35px;
+
+height:35px;
+
+border-radius:50%;
+
+}
+
+
+
+
+
+.info{
+
+position:fixed;
+
+right:20px;
+
+bottom:20px;
+
+text-align:right;
+
+font-weight:bold;
+
+text-shadow:0 0 15px #b000ff;
+
+}
+
+
+
+</style>
+
+</head>
+
+
+
+<body>
+
+
+
+<div class="mouse-light"></div>
+
+
+<div class="particles">
+
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+
+</div>
+
+
+
+
+<div class="bg">
+
+<video autoplay muted loop>
+
+<source src="video.mp4">
+
+</video>
+
+</div>
+
+
+
+
+
+
+<div class="profile">
+
+
+<img src="pp.png">
+
+
+<span>L0Km0ss</span>
+
+
+
+<div class="music-control">
+
+<button onclick="toggleMusic()" id="musicBtn">
+
+🔊 MUSIC ON
+
+</button>
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="center">
+
+
+<button id="enter">
+
+ENTER
+
+</button>
+
+
+
+<div class="content">
+
+
+<div class="app">
+
+<img src="pp.png">
+
+</div>
+
+
+
+<div class="links">
+
+
+<a href="https://github.com/lokmoss">
+
+<img src="github.png">
+
+GitHub
+
+</a>
+
+
+<a href="https://www.instagram.com/lokmoss_31/">
+
+<img src="instagram.png">
+
+Instagram
+
+</a>
+
+
+
+<a href="https://www.tiktok.com/@w.en3ss.ss">
+
+<img src="tiktok.png">
+
+TikTok
+
+</a>
+
+
+<a href="#" onclick="discord()">
+
+<img src="discord.png">
+
+Discord
+
+</a>
+
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+<div class="info">
+
+Visitors:
+
+<span id="count"></span>
+
+<br>
+
+<span id="date"></span>
+
+</div>
+
+
+
+
+
+<audio id="music" src="music.mp3"></audio>
+
+
+
+
+
+<script>
+
+
+let music=document.getElementById("music");
+
+
+
+document.getElementById("enter").onclick=function(){
+
+music.play();
+
+this.style.display="none";
+
+document.querySelector(".content").style.display="block";
+
+}
+
+
+
+
+
+let musicOpen=true;
+
+
+function toggleMusic(){
+
+
+let btn=document.getElementById("musicBtn");
+
+
+if(musicOpen){
+
+
+music.pause();
+
+btn.innerHTML="🔇 MUSIC OFF";
+
+musicOpen=false;
+
+
+}else{
+
+
+music.play();
+
+btn.innerHTML="🔊 MUSIC ON";
+
+musicOpen=true;
+
+
+}
+
+}
+
+
+
+
+function discord(){
+
+navigator.clipboard.writeText("eeeeewww31");
+
+alert("Discord kopyalandı");
+
+}
+
+
+
+
+
+let light=document.querySelector(".mouse-light");
+
+
+document.addEventListener("mousemove",(e)=>{
+
+light.style.left=e.clientX+"px";
+
+light.style.top=e.clientY+"px";
+
+});
+
+
+
+
+
+document.getElementById("count").innerHTML=
+
+Math.floor(Math.random()*500)+100;
+
+
+
+
+let d=new Date();
+
+
+document.getElementById("date").innerHTML=
+
+d.getDate()+"/"+
+
+(d.getMonth()+1)+"/"+
+
+d.getFullYear();
+
+
+
+</script>
+
+
+</body>
+</html>
